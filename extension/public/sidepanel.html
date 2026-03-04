@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AccessPilot – Voice Navigation</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard users jump past the header -->
+  <a href="#main-content" class="ap-skip-link">Skip to main content</a>
+
+  <div id="app">
+
+    <!-- ── Header ─────────────────────────────────── -->
+    <header class="ap-header" role="banner">
+      <img src="icons/icon48.png" alt="" aria-hidden="true" class="ap-logo" />
+      <div class="ap-header-text">
+        <h1 class="ap-title">AccessPilot</h1>
+        <p class="ap-subtitle" aria-hidden="true">Voice Navigation</p>
+      </div>
+    </header>
+
+    <!-- ── Main ───────────────────────────────────── -->
+    <main id="main-content">
+
+      <!-- Status live region – announced by screen readers on every change -->
+      <div
+        id="status-region"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="ap-status"
+      >
+        Ready — press Space or tap the mic to begin.
+      </div>
+
+      <!-- ── Voice button + recording ring ── -->
+      <section class="ap-voice-section" aria-labelledby="voice-heading">
+        <h2 id="voice-heading" class="sr-only">Voice input</h2>
+
+        <div class="ap-mic-wrapper" aria-hidden="true">
+          <div class="ap-mic-ring" id="mic-ring"></div>
+          <button
+            id="btn-voice"
+            class="ap-btn ap-btn--mic"
+            aria-pressed="false"
+            aria-label="Start voice input — keyboard shortcut: Space"
+          >
+            <svg class="ap-mic-icon ap-mic-icon--on"  aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V20H9v2h6v-2h-2v-2.07A7 7 0 0 0 19 11h-2z"/></svg>
+            <svg class="ap-mic-icon ap-mic-icon--off" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V20H9v2h6v-2h-2v-2.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/></svg>
+          </button>
+        </div>
+        <p class="ap-mic-label" id="mic-label" aria-live="polite">Tap mic or press Space</p>
+      </section>
+
+      <!-- ── Quick action buttons ── -->
+      <section class="ap-actions-section" aria-labelledby="actions-heading">
+        <h2 id="actions-heading" class="ap-section-title">Quick Actions</h2>
+        <div class="ap-quick-actions" role="group" aria-label="Quick navigation actions">
+          <button id="btn-next"      class="ap-btn ap-btn--action" aria-label="Move focus to next actionable element on the page">
+            <span aria-hidden="true">⏭</span> Next
+          </button>
+          <button id="btn-back"      class="ap-btn ap-btn--action" aria-label="Go back to previous page in browser history">
+            <span aria-hidden="true">◀</span> Back
+          </button>
+          <button id="btn-scroll-dn" class="ap-btn ap-btn--action" aria-label="Scroll current page down">
+            <span aria-hidden="true">↓</span> Scroll Down
+          </button>
+          <button id="btn-scroll-up" class="ap-btn ap-btn--action" aria-label="Scroll current page up">
+            <span aria-hidden="true">↑</span> Scroll Up
+          </button>
+          <button id="btn-read"      class="ap-btn ap-btn--action" aria-label="Read main content of current page aloud">
+            <span aria-hidden="true">🔊</span> Read Page
+          </button>
+          <button id="btn-readabil"  class="ap-btn ap-btn--action ap-btn--toggle" aria-label="Toggle readability mode: larger text and higher contrast" aria-pressed="false">
+            <span aria-hidden="true">Aa</span> Readability
+          </button>
+        </div>
+      </section>
+
+      <!-- ── Command history ── -->
+      <section class="ap-history" aria-labelledby="history-heading">
+        <div class="ap-history-header">
+          <h2 id="history-heading" class="ap-section-title">Recent Commands</h2>
+          <button
+            id="btn-clear-history"
+            class="ap-btn ap-btn--ghost ap-btn--small"
+            aria-label="Clear all command history"
+          >Clear</button>
+        </div>
+        <ol
+          id="history-list"
+          class="ap-history-list"
+          aria-label="Recent voice commands"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <!-- Populated by sidepanel.ts -->
+        </ol>
+      </section>
+
+      <!-- ── Advanced (hidden by default) ── -->
+      <details class="ap-advanced" id="advanced-section">
+        <summary class="ap-advanced-summary" aria-label="Advanced developer settings">
+          <span aria-hidden="true">⚙</span> Advanced
+        </summary>
+
+        <div class="ap-advanced-body">
+          <div class="ap-field">
+            <label for="input-backend-url" class="ap-label">Backend URL</label>
+            <input
+              id="input-backend-url"
+              type="url"
+              class="ap-input"
+              placeholder="http://localhost:8080"
+              aria-describedby="backend-url-hint"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span id="backend-url-hint" class="ap-hint">
+              Local server or Cloud Run URL — no trailing slash
+            </span>
+          </div>
+
+          <div class="ap-field">
+            <label class="ap-label ap-checkbox-label">
+              <input type="checkbox" id="chk-mock" class="ap-checkbox" checked />
+              <span>Demo mode <span class="ap-hint">(no API key — uses pattern matching)</span></span>
+            </label>
+          </div>
+        </div>
+      </details>
+
+    </main>
+
+    <!-- ── Footer keyboard hint ── -->
+    <footer class="ap-footer" role="contentinfo">
+      <p class="ap-hint ap-footer-hint">
+        <kbd>Space</kbd> toggle mic &nbsp;·&nbsp;
+        <kbd>Tab</kbd> navigate &nbsp;·&nbsp;
+        <kbd>Enter</kbd> activate
+      </p>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

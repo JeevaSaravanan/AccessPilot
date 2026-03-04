@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "build": "npm run build --prefix extension && npm run build --prefix server",
+    "build-extension": "npm run build --prefix extension",
+    "build-server": "npm run build --prefix server",
+    "dev-server": "npm run dev --prefix server",
+    "dev-extension": "npm run dev --prefix extension",
+    "install-all": "npm install --prefix extension && npm install --prefix server",
+    "make-icons": "node scripts/make-icons.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}
